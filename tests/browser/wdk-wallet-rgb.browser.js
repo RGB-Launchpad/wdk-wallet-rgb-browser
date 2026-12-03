@@ -86,7 +86,7 @@ describe('an RGB wallet in a browser', () => {
     expect(result.signedBy).toBe(result.address)
 
     // A BIP-322 simple signature for a taproot key-path spend: one witness item, a 64-byte
-    // Schnorr signature, so 1 + 1 + 64 bytes once the stack is serialised.
+    // Schnorr signature, so 1 + 1 + 64 bytes once the stack is serialized.
     const witness = Uint8Array.from(atob(result.signature), (c) => c.charCodeAt(0))
 
     expect(witness[0]).toBe(1)

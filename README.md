@@ -26,7 +26,7 @@ WebAssembly bindings that do are
 [rgb-lib-wasm](https://github.com/UTEXO-Protocol/rgb-lib-wasm), maintained by
 [UTEXO](https://github.com/UTEXO-Protocol) and published as
 [`@utexo/rgb-lib-wasm`](https://www.npmjs.com/package/@utexo/rgb-lib-wasm) under the library's
-own licence. This module is a binding between that engine and the WDK's interfaces; the RGB
+own license. This module is a binding between that engine and the WDK's interfaces; the RGB
 protocol work is theirs.
 
 UTEXO also maintains [`@utexo/wdk-wallet-rgb`](https://www.npmjs.com/package/@utexo/wdk-wallet-rgb),
@@ -137,7 +137,7 @@ which is why a slot that is empty but small is worse than no slot at all, and wh
 
 rgb-lib exposes no message signing, so `sign(message)` builds the pair of virtual
 transactions BIP-322 defines, has the wallet sign that PSBT, and returns the resulting
-witness stack. The construction is in [`src/bip322.js`](src/bip322.js) and is pinned by the
+witness stack. The construction is in [`src/bip322-psbt.js`](src/bip322-psbt.js) and is pinned by the
 specification's own vectors. `signMessage(message)` returns the address alongside the
 signature, which is what a verifier needs.
 
@@ -274,6 +274,6 @@ docker run -d -p 8094:80 -e NO_PRECACHE=1 -e NO_REGTEST_MINING=1   blockstream/e
 Its internal indexer waits for a first block, so mine 101 before anything else, and use the
 same `bitcoin-cli` for `RGB_LIVE_FUND` and `RGB_LIVE_MINE`.
 
-## Licence
+## License
 
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

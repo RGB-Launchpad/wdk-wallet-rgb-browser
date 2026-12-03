@@ -15,7 +15,7 @@
 'use strict'
 
 // The construction side of BIP-322 simple signatures: address decoding, transaction
-// serialisation, PSBT v0 encoding and witness extraction. The only cryptography here is
+// serialization, PSBT v0 encoding and witness extraction. The only cryptography here is
 // SHA-256 from Web Crypto; the wallet produces the signature itself, by signing the PSBT
 // this file builds.
 //
@@ -309,7 +309,7 @@ export async function buildToSignPsbt (address, message, extra = []) {
  * Reads the final witness (PSBT field 0x08) of input 0 from a signed PSBT.
  *
  * @param {string} psbtB64 - The signed PSBT, base64 encoded.
- * @returns {Uint8Array} The serialised witness stack.
+ * @returns {Uint8Array} The serialized witness stack.
  */
 export function extractWitness (psbtB64) {
   const p = b64.from(psbtB64)
@@ -368,7 +368,7 @@ export function extractWitness (psbtB64) {
 }
 
 /**
- * A BIP-322 simple signature is the serialised witness stack, base64 encoded.
+ * A BIP-322 simple signature is the serialized witness stack, base64 encoded.
  *
  * @param {Uint8Array} witnessBytes - The witness stack.
  * @returns {string} The signature.

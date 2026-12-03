@@ -27,7 +27,7 @@ const wallets = new Map()
 const plain = (value) => {
   const json = JSON.stringify(value, (_k, v) => (typeof v === 'bigint' ? v.toString() : v))
 
-  // A method that returns nothing serialises to nothing, which JSON.parse will not take.
+  // A method that returns nothing serializes to nothing, which JSON.parse will not take.
   return json === undefined ? null : JSON.parse(json)
 }
 

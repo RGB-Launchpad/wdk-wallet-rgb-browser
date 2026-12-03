@@ -280,6 +280,21 @@ export default class Engine {
         slots: number;
     }>;
     /**
+     * The endpoints a new invoice names, by what it has to interoperate with.
+     *
+     * An invoice carrying `pk` is a `1.0` one, and a sender that knows only `0.2` (a `0.11.1`
+     * wallet, the default this wallet sends to) cannot pay it. So the default send format `v0`
+     * gets the `0.2` endpoints alone: the engine then issues an invoice with no `pk`. `v1` and
+     * every `BFA` asset get every endpoint; `BFA` exists only in `1.0`, so its invoice is the
+     * `1.0` one whatever the send format says.
+     *
+     * @private
+     * @param {Object} [options] - What the invoice is for.
+     * @param {boolean} [options.bfa] - Whether the asset is a bridged (`BFA`) one.
+     * @returns {string[]} The endpoints to offer the engine.
+     */
+    private _receiveUrls;
+    /**
      * Creates an invoice to receive an asset into a blinded UTXO.
      *
      * A proxy is required: the invoice has to name where the sender delivers the consignment,
@@ -290,13 +305,15 @@ export default class Engine {
      * @param {number} [options.minutes] - How long the invoice stays valid: a whole number of minutes from 1 to 525,600 (a year).
      * @param {bigint | number | string} [options.amount] - A fixed amount in base units; any amount when omitted.
      * @param {number} [options.minConfirmations] - Confirmations the transfer must reach: a whole number from 0 to 255, never fewer than the configured value.
+     * @param {boolean} [options.bfa] - Whether the asset is a bridged (`BFA`) one; such an invoice is `1.0`.
      * @returns {Promise<Object>} The invoice.
      */
-    blindReceive({ assetId, minutes, amount, minConfirmations }?: {
+    blindReceive({ assetId, minutes, amount, minConfirmations, bfa }?: {
         assetId?: string;
         minutes?: number;
         amount?: bigint | number | string;
         minConfirmations?: number;
+        bfa?: boolean;
     }): Promise<any>;
     /**
      * Creates an address to receive an asset through a witness transaction, which needs no
@@ -310,13 +327,15 @@ export default class Engine {
      * @param {number} [options.minutes] - How long the invoice stays valid: a whole number of minutes from 1 to 525,600 (a year).
      * @param {bigint | number | string} [options.amount] - A fixed amount in base units; any amount when omitted.
      * @param {number} [options.minConfirmations] - Confirmations the transfer must reach: a whole number from 0 to 255, never fewer than the configured value.
+     * @param {boolean} [options.bfa] - Whether the asset is a bridged (`BFA`) one; such an invoice is `1.0`.
      * @returns {Promise<Object>} The invoice.
      */
-    witnessReceive({ assetId, minutes, amount, minConfirmations }?: {
+    witnessReceive({ assetId, minutes, amount, minConfirmations, bfa }?: {
         assetId?: string;
         minutes?: number;
         amount?: bigint | number | string;
         minConfirmations?: number;
+        bfa?: boolean;
     }): Promise<any>;
     /**
      * Whether a 0.2 proxy already holds a consignment for this recipient id, which makes the id
@@ -452,7 +471,7 @@ export default class Engine {
     /**
      * Sends an asset to an invoice.
      *
-     * 🚨 This does not put anything on the chain. RGB posts the consignment to the proxy and
+     * Note: this does not put anything on the chain. RGB posts the consignment to the proxy and
      * waits: the recipient fetches it, validates it and acknowledges, and only then does the
      * sender broadcast. Broadcasting earlier would risk an asset the recipient could not
      * validate. The returned `hash` is therefore the id of a transaction that is not yet on

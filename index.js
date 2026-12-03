@@ -46,7 +46,7 @@ export {
   scriptPubKeyOf,
   signatureFromWitness,
   taggedHash
-} from './src/bip322.js'
+} from './src/bip322-psbt.js'
 
 export {
   SNAPSHOT_DB,

@@ -49,7 +49,9 @@ export function buildVirtualTxs(address: string, message: string): Promise<{
     scriptPubKey: Uint8Array;
 }>;
 /**
- * Wraps `to_sign` in a PSBT v0 for the wallet to sign. `witness_utxo` alone is enough;
+ * Wraps `to_sign` in a PSBT v0 for the wallet to sign. Includes both `non_witness_utxo`
+ * (`to_spend`, field 0x00) and `witness_utxo` (field 0x01) so signers that verify prevouts
+ * on virtual transactions (such as `bdk_wallet` >= 3.2) accept and sign the input;
  * `extra` can carry taproot derivation fields (0x17 internal key, 0x16 tap bip32).
  *
  * @param {string} address - The address that signs.
@@ -62,11 +64,11 @@ export function buildToSignPsbt(address: string, message: string, extra?: Array<
  * Reads the final witness (PSBT field 0x08) of input 0 from a signed PSBT.
  *
  * @param {string} psbtB64 - The signed PSBT, base64 encoded.
- * @returns {Uint8Array} The serialised witness stack.
+ * @returns {Uint8Array} The serialized witness stack.
  */
 export function extractWitness(psbtB64: string): Uint8Array;
 /**
- * A BIP-322 simple signature is the serialised witness stack, base64 encoded.
+ * A BIP-322 simple signature is the serialized witness stack, base64 encoded.
  *
  * @param {Uint8Array} witnessBytes - The witness stack.
  * @returns {string} The signature.

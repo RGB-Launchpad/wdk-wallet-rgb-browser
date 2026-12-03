@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests are welcome. For a change in behaviour, open an issue first so the
+Issues and pull requests are welcome. For a change in behavior, open an issue first so the
 approach can be agreed before the code is written.
 
 ## Before a pull request

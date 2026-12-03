@@ -15,7 +15,7 @@
 'use strict'
 
 import { bid, clearingRate } from './fee.js'
-import { buildToSignPsbt, extractWitness, signatureFromWitness, withHrp } from './bip322.js'
+import { buildToSignPsbt, extractWitness, signatureFromWitness, withHrp } from './bip322-psbt.js'
 import { explainReceiveError, explainSendError, freeSlots, slotBlocker, slotsToCreate } from './slots.js'
 import serialQueue from './serial-queue.js'
 import { psbtInputs } from './psbt.js'
@@ -120,7 +120,7 @@ const CHAIN_READ_MS = 5000
 const CHAIN_READ_PARALLEL = 4
 
 /**
- * How many coloured addresses to rotate through looking for a recipient id the proxy does not
+ * How many colored addresses to rotate through looking for a recipient id the proxy does not
  * already hold. Each attempt is one round trip, so this is also a bound on how long the engine
  * is held for one invoice.
  */
@@ -1112,7 +1112,7 @@ export default class Engine {
       //
       // Rotating once is not enough either: a wallet restored from its recovery phrase
       // starts the index again, and an invoice that expired unused leaves no trace on the
-      // chain, only on the proxy. So the proxy is the one asked. Only the coloured keychain
+      // chain, only on the proxy. So the proxy is the one asked. Only the colored keychain
       // rotates; the identity address is on the vanilla one and does not move.
       for (let attempt = 0; attempt < WITNESS_ADDRESS_ATTEMPTS; attempt++) {
         await this.wallet.rotateAddress(0)
@@ -1429,7 +1429,7 @@ export default class Engine {
   /**
    * Sends an asset to an invoice.
    *
-   * 🚨 This does not put anything on the chain. RGB posts the consignment to the proxy and
+   * Note: this does not put anything on the chain. RGB posts the consignment to the proxy and
    * waits: the recipient fetches it, validates it and acknowledges, and only then does the
    * sender broadcast. Broadcasting earlier would risk an asset the recipient could not
    * validate. The returned `hash` is therefore the id of a transaction that is not yet on

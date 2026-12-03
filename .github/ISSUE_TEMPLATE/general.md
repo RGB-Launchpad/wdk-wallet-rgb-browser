@@ -12,13 +12,13 @@ assignees: []
 - [ ] feature request
 - [ ] documentation change
 
-## What is the expected behaviour?
+## What is the expected behavior?
 
-<!--- Describe the expected behaviour in details. -->
+<!--- Describe the expected behavior in details. -->
 
-## What is the current behaviour?
+## What is the current behavior?
 
-<!--- Describe the current behaviour in details. -->
+<!--- Describe the current behavior in details. -->
 
 ## Possible solution (optional)
 

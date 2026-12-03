@@ -116,7 +116,7 @@ export default class WalletAccountRgb extends WalletAccountReadOnlyRgb {
     /**
      * Transfers an RGB asset.
      *
-     * 🚨 Nothing goes on the chain here. The consignment is posted for the recipient, who
+     * Note: nothing goes on the chain here. The consignment is posted for the recipient, who
      * validates it and acknowledges; the transaction is broadcast by a later {@link refresh},
      * once that acknowledgement has arrived. `hash` names a transaction that is not yet on the
      * network, and a wallet that sends and never refreshes again has not sent anything. See

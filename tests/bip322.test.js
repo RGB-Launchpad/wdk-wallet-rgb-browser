@@ -13,7 +13,7 @@ import {
   scriptPubKeyOf,
   taggedHash,
   withHrp
-} from '../src/bip322.js'
+} from '../src/bip322-psbt.js'
 
 // The address from the BIP-322 specification's own vectors (P2WPKH).
 const ADDR = 'bc1q9vza2e8x573nczrlzms0wvx3gsqjx7vavgkx0l'
@@ -93,10 +93,10 @@ describe('the message', () => {
 describe('to_sign', () => {
   test('spends to_spend output 0 and pays a single OP_RETURN', async () => {
     const { toSign, toSpendTxid } = await buildVirtualTxs(ADDR, 'x')
-    const serialised = hex.to(toSign)
+    const serialized = hex.to(toSign)
 
-    expect(serialised.startsWith(`00000000` + `01` + hex.to(toSpendTxid) + `00000000`)).toBe(true)
-    expect(serialised.endsWith(`01` + `0000000000000000` + `01` + `6a` + `00000000`)).toBe(true)
+    expect(serialized.startsWith(`00000000` + `01` + hex.to(toSpendTxid) + `00000000`)).toBe(true)
+    expect(serialized.endsWith(`01` + `0000000000000000` + `01` + `6a` + `00000000`)).toBe(true)
   })
 })
 
