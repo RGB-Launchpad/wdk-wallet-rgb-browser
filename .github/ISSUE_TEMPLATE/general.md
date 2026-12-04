@@ -41,8 +41,8 @@ A possible solution could be...
 <!-- Indicate your node version here. -->
 <!-- You can print it using `node --version`. -->
 
-Node v22.13.1 x64
+Node vX.Y.Z x64
 
 ### Package version
 
-@darkhorse-wallet/wdk-wallet-rgb v0.1.0
+@darkhorse-wallet/wdk-wallet-rgb vX.Y.Z
